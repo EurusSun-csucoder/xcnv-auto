@@ -1,0 +1,4 @@
+﻿sample_id	chrom	start	end	cn	call_type	caller
+P1	chrX	107850000	107870100	2	DUP	cnvkit
+M1	chrX	107850000	107870100	3	DUP	cnvkit
+S1	chrX	107850000	107870100	2	DUP	cnvkit

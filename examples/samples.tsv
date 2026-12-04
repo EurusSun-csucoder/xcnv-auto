@@ -1,0 +1,5 @@
+﻿sample_id	family_id	sex	batch	kit	father_id	mother_id	affected
+P1	FAM1	M	B1	KitV4	F1	M1	1
+M1	FAM1	F	B1	KitV4	0	0	0
+F1	FAM1	M	B1	KitV4	0	0	0
+S1	FAM1	M	B2	KitV4	F1	M1	1

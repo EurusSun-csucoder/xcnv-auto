@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>xcnv-auto CNV scan report</title><style>
+:root{--bg:#f7f8fa;--card:#ffffff;--ink:#1f2430;--muted:#68707f;--border:#e6e8ee;
+--dup:#d64545;--del:#3b7dd8;--hi:#b3502a;--med:#3b7dd8;--none:#9aa1ad;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.45;padding:24px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;min-width:130px}
+.card .num{font-size:26px;font-weight:700}
+.card .lbl{font-size:12px;color:var(--muted)}
+h2{font-size:16px;margin:24px 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eef0f4;font-weight:600;position:sticky;top:0}
+tr:hover td{background:#fafbfd}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;color:#fff}
+.b-dup{background:var(--dup)} .b-del{background:var(--del)}
+.b-gain{background:#d97706}
+tr.row-gain td{background:#fff8ec}
+tr.row-gain:hover td{background:#ffefd5}
+tr.row-gain td:first-child{box-shadow:inset 3px 0 0 #d97706}
+.p-hi{background:var(--hi)} .p-med{background:var(--med)} .p-none{background:var(--none)}
+.star{color:#e0a11a;font-weight:700}
+.toolbar{margin:8px 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar input{padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;min-width:220px}
+.toolbar select{padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px}
+.legend{font-size:12px;color:var(--muted);margin:10px 0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.mut{color:var(--muted)}
+</style></head><body><h1>xcnv-auto CNV scan report</h1><div class='sub'>input calls=4, consensus records=2, supported=2</div><div class='cards'><div class="card"><div class="num">2</div><div class="lbl">Genes scanned</div></div><div class="card"><div class="num">2</div><div class="lbl">Genes with DUP</div></div><div class="card"><div class="num">0</div><div class="lbl">Genes with DEL</div></div><div class="card"><div class="num">2</div><div class="lbl">Known disease genes</div></div><div class="card"><div class="num">2</div><div class="lbl">Known genes with CNV</div></div><div class="card"><div class="num">1</div><div class="lbl">DUP-mechanism genes hit</div></div></div><h2>Consensus CNV calls</h2><table><thead><tr><th>Family</th><th>Locus</th><th>Dir</th><th>Gene</th><th>Sample states</th><th>Priority</th><th>Disease</th></tr></thead><tbody><tr><td>FAM1</td><td class='mono'>chrX:107850000-107855100</td><td><span class="badge b-dup">DUP</span></td><td><span class="star">&#9733;</span> COL4A5</td><td class='mut'>F1=no_call; M1=heterozygous_gain; P1=hemizygous_gain; S1=no_call</td><td><span class="badge p-hi">high</span></td><td class='mut'>Alport syndrome 1, X-linked (XLD) [MIM:301050]</td></tr><tr><td>FAM1</td><td class='mono'>chrX:140502900-140503100</td><td><span class="badge b-dup">DUP</span></td><td><span class="star">&#9733;</span> SOX3</td><td class='mut'>F1=no_call; M1=heterozygous_gain; P1=hemizygous_gain; S1=no_call</td><td><span class="badge p-med">medium</span></td><td class='mut'>Hypopituitarism, X-linked (SOX3 duplication) (XL) [MIM:312000]; Intellectual developmental disorder, X-linked, with isolated growth hormone deficiency (XLR) [MIM:300123]</td></tr></tbody></table><h2>Gene-level scan (all genes)</h2><div class='toolbar'><input id='q' placeholder='Search gene / disease…' oninput='filterGenes()'><select id='mode' onchange='filterGenes()'><option value='all'>All genes</option><option value='cnv'>With CNV only</option><option value='disease'>Known disease genes only</option><option value='gain'>DUP-mechanism genes only</option></select></div><div class='legend'>Legend: <span class='badge b-dup'>DUP</span> = duplication, <span class='badge b-del'>DEL</span> = deletion, <span class='badge p-hi'>high</span>/<span class='badge p-med'>medium</span>/<span class='badge p-none'>none</span> = disease-gene priority, <span class='star'>&#9733;</span> = known disease gene, <span class='badge b-gain'>DUP-mech</span> = duplication is an established disease mechanism (dosage-sensitive gain; hover for the note), highlighted rows = such a gene with a detected DUP.</div><table id='genetable'><thead><tr><th>Gene</th><th>Locus</th><th>Region</th><th>Exons</th><th>DUP</th><th>DEL</th><th>Samples (DUP)</th><th>Samples (DEL)</th><th>Priority</th><th>Disease</th></tr></thead><tbody><tr data-cnv='1' data-disease='1' data-gain='0'><td><span class="star">&#9733;</span> COL4A5</td><td class='mono'>chrX:107850000-107855100</td><td>nonpar_x</td><td>2</td><td><span class="badge b-dup">DUP ×2</span></td><td><span class="mut">–</span></td><td class='mut'>M1,P1</td><td class='mut'></td><td><span class="badge p-hi">high</span></td><td class='mut'>Alport syndrome 1, X-linked (XLD) [MIM:301050]</td></tr><tr data-cnv='1' data-disease='1' data-gain='1' class='row-gain'><td><span class="star">&#9733;</span> SOX3 <span class="badge b-gain" title="SOX3 duplication causes X-linked panhypopituitarism (MIM 312000); loss-of-function causes XLID with isolated growth hormone deficiency (MIM 300123)">DUP-mech</span></td><td class='mono'>chrX:140502900-140503100</td><td>nonpar_x</td><td>1</td><td><span class="badge b-dup">DUP ×1</span></td><td><span class="mut">–</span></td><td class='mut'>M1,P1</td><td class='mut'></td><td><span class="badge p-med">medium</span></td><td class='mut'>Hypopituitarism, X-linked (SOX3 duplication) (XL) [MIM:312000]; Intellectual developmental disorder, X-linked, with isolated growth hormone deficiency (XLR) [MIM:300123]</td></tr></tbody></table>
+<script>
+function filterGenes(){
+  var q=document.getElementById('q').value.toLowerCase();
+  var mode=document.getElementById('mode').value;
+  document.querySelectorAll('#genetable tbody tr').forEach(function(tr){
+    var text=tr.innerText.toLowerCase();
+    var cnv=tr.getAttribute('data-cnv')==='1';
+    var disease=tr.getAttribute('data-disease')==='1';
+    var gain=tr.getAttribute('data-gain')==='1';
+    var ok=text.indexOf(q)>=0;
+    if(mode==='cnv') ok=ok&&cnv;
+    if(mode==='disease') ok=ok&&disease;
+    if(mode==='gain') ok=ok&&gain;
+    tr.style.display=ok?'':'none';
+  });
+}
+</script>
+</body></html>

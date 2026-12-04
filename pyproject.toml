@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xcnv-auto"
+version = "0.4.4"
+description = "Sex-aware, batch-stratified, family-level consensus CNV analysis for the X chromosome"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "xcnv-auto contributors" }]
+keywords = ["CNV", "exome", "X-chromosome", "copy-number", "bioinformatics", "consensus"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = []
+
+[project.scripts]
+xcnv-auto = "xcnv_auto.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["xcnv_auto*"]
+
+[tool.setuptools.package-data]
+xcnv_auto = ["data/*.tsv", "data/*.md"]
